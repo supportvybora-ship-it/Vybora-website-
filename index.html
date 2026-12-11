@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VYBORA — Connect Privately. Meet Globally. (18+)</title>
+  <meta name="description" content="VYBORA is an exclusive 18+ private social and dating platform featuring encrypted voice/video calls, near-friend discovery, auto-translation, and biometric vault security." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b0518;
+      --bg-card: #160b2e;
+      --bg-card-hover: #211042;
+      --neon-pink: #ff2a85;
+      --royal-purple: #7e22ce;
+      --gold: #fbbf24;
+      --gold-light: #fde047;
+      --text-main: #ffffff;
+      --text-muted: #cbd5e1;
+      --border-glow: rgba(251, 191, 36, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 42, 133, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(126, 34, 206, 0.22), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(251, 191, 36, 0.08), transparent 45%);
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 5, 24, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-glow);
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--neon-pink), var(--royal-purple));
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 0 15px rgba(255, 42, 133, 0.45);
+    }
+
+    .brand-name {
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), #fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-toggle {
+      background: #231144;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .lang-toggle:hover {
+      background: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 72px 5% 56px;
+      text-align: center;
+    }
+
+    .badge-18 {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 42, 133, 0.16);
+      border: 1px solid var(--neon-pink);
+      color: #ff85b8;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(32px, 5.5vw, 56px);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #ffffff 30%, var(--gold) 70%, var(--neon-pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 32px;
+      color: var(--text-muted);
+      font-size: clamp(15px, 2vw, 18px);
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-pink), #c026d3);
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255, 42, 133, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(255, 42, 133, 0.6);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #0b0518;
+      padding: 15px 28px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(251, 191, 36, 0.3);
+      transition: transform 0.2s;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      max-width: 820px;
+      margin: 0 auto;
+      background: rgba(22, 11, 46, 0.75);
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .stat-item h3 {
+      color: var(--gold);
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .stat-item span {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* Section Generic */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 54px 5%;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(24px, 4vw, 36px);
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 18px;
+      padding: 24px;
+      transition: 0.25s;
+    }
+
+    .feature-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .f-icon {
+      font-size: 30px;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .feature-card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .feature-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* VIP Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(255, 42, 133, 0.35);
+      border-radius: 22px;
+      padding: 28px;
+      text-align: center;
+      position: relative;
+    }
+
+    .price-card.featured {
+      border-color: var(--gold);
+      box-shadow: 0 0 30px rgba(251, 191, 36, 0.18);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #0b0518;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 20px;
+    }
+
+    .price-card h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .price-amount {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .price-list {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 22px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .price-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .upi-banner {
+      margin-top: 26px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .upi-banner code {
+      background: #052e16;
+      color: #4ade80;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Early Access Form */
+    .signup-box {
+      background: linear-gradient(145deg, #1b0d38, #2b0b36);
+      border: 1.5px solid var(--gold);
+      border-radius: 24px;
+      padding: 36px 24px;
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .signup-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+
+    .signup-form input {
+      flex: 1 1 240px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      background: #0b0518;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-glow);
+      padding: 32px 5%;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links a, .footer-links button {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #160b2e;
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 26px;
+      text-align: left;
+    }
+
+    .modal-card h3 {
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .modal-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand">
+      <div class="brand-icon">👑</div>
+      <span class="brand-name">VYBORA</span>
+    </a>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="langBtn" onclick="toggleLanguage()">हिंदी</button>
+      <a href="#early-access" class="btn-primary" style="padding: 9px 18px; font-size: 13px;" data-en="Get App" data-hi="ऐप प्राप्त करें">Get App</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="badge-18" data-en="🔞 18+ ADULTS ONLY • END-TO-END ENCRYPTED" data-hi="🔞 केवल 18+ वयस्कों के लिए • एंड-टू-एंड एन्क्रिप्टेड">
+      🔞 18+ ADULTS ONLY • END-TO-END ENCRYPTED
+    </div>
+    <h1 data-en="Connect Privately. Meet Globally." data-hi="प्राइवेट जुड़ें। दुनिया भर में मिलें।">
+      Connect Privately. Meet Globally.
+    </h1>
+    <p data-en="Experience luxury social networking and verified 18+ dating with encrypted HD voice & video calls, real-time Hindi ↔ English chat translation, and biometric vault lock."
+       data-hi="एन्क्रिप्टेड HD वॉइस और वीडियो कॉल, रियल-टाइम हिंदी ↔ English चैट अनुवाद, और बायोमेट्रिक वॉल्ट सुरक्षा के साथ प्रीमियम सोशल नेटवर्किंग और वेरिफाइड 18+ डेटिंग का अनुभव करें।">
+      Experience luxury social networking and verified 18+ dating with encrypted HD voice & video calls, real-time Hindi ↔ English chat translation, and biometric vault lock.
+    </p>
+    <div class="cta-group">
+      <a href="#early-access" class="btn-primary" data-en="🚀 Join VIP Early Access" data-hi="🚀 VIP अर्ली एक्सेस से जुड़ें">🚀 Join VIP Early Access</a>
+      <a href="#vip-plans" class="btn-gold" data-en="👑 Explore Royal Plans" data-hi="👑 रॉयल प्लान देखें">👑 Explore Royal Plans</a>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <h3>256-Bit</h3>
+        <span data-en="Encrypted Private Chat" data-hi="एन्क्रिप्टेड प्राइवेट चैट">Encrypted Private Chat</span>
+      </div>
+      <div class="stat-item">
+        <h3>Hindi ↔ EN</h3>
+        <span data-en="Instant Auto Translation" data-hi="तुरंत ऑटो भाषा अनुवाद">Instant Auto Translation</span>
+      </div>
+      <div class="stat-item">
+        <h3>PIN + Bio</h3>
+        <span data-en="App Privacy Vault" data-hi="ऐप प्राइवेसी वॉल्ट लॉक">App Privacy Vault</span>
+      </div>
+      <div class="stat-item">
+        <h3>100%</h3>
+        <span data-en="Anti-Spam Verified" data-hi="एंटी-स्पैम वेरिफाइड">Anti-Spam Verified</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features">
+    <div class="section-header">
+      <h2 data-en="Royal VYBORA Features" data-hi="VYBORA के प्रीमियम फीचर्स">Royal VYBORA Features</h2>
+      <p data-en="Designed for privacy, speed, and meaningful connections." data-hi="आपकी गोपनीयता, तेज़ स्पीड और बेहतरीन कनेक्शन के लिए बनाया गया।">
+        Designed for privacy, speed, and meaningful connections.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="f-icon">🎥</span>
+        <h3 data-en="HD Voice & Video Calls" data-hi="HD वॉइस और वीडियो कॉल">HD Voice & Video Calls</h3>
+        <p data-en="Crystal-clear, low-latency private calling with end-to-end encryption." data-hi="एंड-टू-एंड एन्क्रिप्शन के साथ एकदम साफ और सुरक्षित प्राइवेट कॉलिंग।">
+          Crystal-clear, low-latency private calling with end-to-end encryption.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <span class="f-icon">📍</span>
+        <h3 data-en="Near Friends & Separate Dating" data-hi="नज़दीकी दोस्त और अलग डेटिंग">Near Friends & Separate Dating</h3>
+        <p data-en="Switch effortlessly between platonic nearby friendships and verified 18+ dating." data-hi="नज़दीकी दोस्ती और वेरिफाइड 18+ डेटिंग मोड के बीच एक टैप में स्विच करें।">
+          Switch effortlessly between platonic nearby friendships and verified 18+ dating.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <span class="f-icon">🌐</span>
+        <h3 data-en="Live Hindi ↔ English Translation" data-hi="लाइव हिंदी ↔ English अनुवाद">Live Hindi ↔ English Translation</h3>
+        <p data-en="Break language barriers with instant one-tap message translation inside chat." data-hi="चैट के अंदर एक टैप में तुरंत भाषा अनुवाद के साथ बिना रुकावट बात करें।">
+          Break language barriers with instant one-tap message translation inside chat.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <span class="f-icon">🔐</span>
+        <h3 data-en="PIN & Fingerprint Vault" data-hi="पिन और फिंगरप्रिंट लॉक">PIN & Fingerprint Vault</h3>
+        <p data-en="Protect your chats and profile with built-in biometric and 4-digit PIN lock." data-hi="इन-बिल्ट फिंगरप्रिंट और पिन लॉक से अपनी चैट को पूरी तरह सुरक्षित रखें।">
+          Protect your chats and profile with built-in biometric and 4-digit PIN lock.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <span class="f-icon">🎨</span>
+        <h3 data-en="Luxury Themes & Stickers" data-hi="लक्ज़री थीम्स और स्टिकर्स">Luxury Themes & Stickers</h3>
+        <p data-en="Customize your chat rooms with royal dark-gold themes and expressive sticker packs." data-hi="रॉयल डार्क-गोल्ड थीम्स और प्रीमियम स्टिकर्स के साथ अपनी चैट को स्टाइलिश बनाएँ।">
+          Customize your chat rooms with royal dark-gold themes and expressive sticker packs.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <span class="f-icon">🛡️</span>
+        <h3 data-en="Anti-Spam Shield" data-hi="एंटी-स्पैम सुरक्षा कवच">Anti-Spam Shield</h3>
+        <p data-en="Active moderation and instant block/report tools keep fake profiles away." data-hi="सक्रिय मॉडरेशन और तुरंत ब्लॉक/रिपोर्ट टूल्स फेक प्रोफाइल्स को दूर रखते हैं।">
+          Active moderation and instant block/report tools keep fake profiles away.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIP Plans -->
+  <section id="vip-plans">
+    <div class="section-header">
+      <h2 data-en="VIP Membership Plans" data-hi="VIP मेंबरशिप प्लान्स">VIP Membership Plans</h2>
+      <p data-en="Unlock unlimited private connections, profile boosts, and ad-free luxury." data-hi="अनलिमिटेड प्राइवेट चैट, प्रोफ़ाइल बूस्ट और विज्ञापन-मुक्त अनुभव अनलॉक करें।">
+        Unlock unlimited private connections, profile boosts, and ad-free luxury.
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3 data-en="Monthly VIP" data-hi="मासिक VIP">Monthly VIP</h3>
+        <div class="price-amount">₹49</div>
+        <ul class="price-list">
+          <li data-en="✓ 100% Ad-Free Experience" data-hi="✓ 100% विज्ञापन-मुक्त अनुभव">✓ 100% Ad-Free Experience</li>
+          <li data-en="✓ Unlimited Private Chats" data-hi="✓ अनलिमिटेड प्राइवेट चैट">✓ Unlimited Private Chats</li>
+          <li data-en="✓ VIP Crown Badge" data-hi="✓ VIP क्राउन बैज">✓ VIP Crown Badge</li>
+        </ul>
+        <button class="btn-primary" style="width: 100%;" onclick="payUpi('Monthly VIP', 49)" data-en="Activate via UPI" data-hi="UPI से एक्टिवेट करें">Activate via UPI</button>
+      </div>
+
+      <div class="price-card featured">
+        <span class="popular-tag" data-en="MOST POPULAR" data-hi="सबसे लोकप्रिय">MOST POPULAR</span>
+        <h3 data-en="Quarterly VIP" data-hi="तिमाही VIP">Quarterly VIP</h3>
+        <div class="price-amount">₹129</div>
+        <ul class="price-list">
+          <li data-en="✓ Everything in Monthly VIP" data-hi="✓ मासिक VIP के सभी लाभ">✓ Everything in Monthly VIP</li>
+          <li data-en="✓ 3x Profile Visibility Boost" data-hi="✓ 3x प्रोफ़ाइल विज़िबिलिटी बूस्ट">✓ 3x Profile Visibility Boost</li>
+          <li data-en="✓ Priority Near-Friend Discovery" data-hi="✓ प्रायोरिटी नियर-फ्रेंड डिस्कवरी">✓ Priority Near-Friend Discovery</li>
+        </ul>
+        <button class="btn-gold" style="width: 100%;" onclick="payUpi('Quarterly VIP', 129)" data-en="Activate via UPI" data-hi="UPI से एक्टिवेट करें">Activate via UPI</button>
+      </div>
+
+      <div class="price-card">
+        <h3 data-en="Yearly Royal" data-hi="वार्षिक रॉयल">Yearly Royal</h3>
+        <div class="price-amount">₹399</div>
+        <ul class="price-list">
+          <li data-en="✓ 12 Months Full VIP Access" data-hi="✓ 12 महीने का फुल VIP एक्सेस">✓ 12 Months Full VIP Access</li>
+          <li data-en="✓ All Luxury Chat Themes" data-hi="✓ सभी लक्ज़री चैट थीम्स">✓ All Luxury Chat Themes</li>
+          <li data-en="✓ 24/7 Priority Support" data-hi="✓ 24/7 प्रायोरिटी सपोर्ट">✓ 24/7 Priority Support</li>
+        </ul>
+        <button class="btn-primary" style="width: 100%;" onclick="payUpi('Yearly Royal', 399)" data-en="Activate via UPI" data-hi="UPI से एक्टिवेट करें">Activate via UPI</button>
+      </div>
+    </div>
+
+    <div class="upi-banner">
+      <p style="font-size: 13px; margin-bottom: 6px;" data-en="Direct Verified Merchant UPI ID (Tap to Copy):" data-hi="डायरेक्ट वेरिफाइड UPI ID (कॉपी करने के लिए टैप करें):">
+        Direct Verified Merchant UPI ID (Tap to Copy):
+      </p>
+      <code onclick="copyUpi()">girdharisharma185@ybl</code>
+    </div>
+  </section>
+
+  <!-- Early Access / Download Request -->
+  <section id="early-access">
+    <div class="signup-box">
+      <h2 style="font-family: 'Cinzel', serif; color: var(--gold); margin-bottom: 10px;" data-en="Get Early Access & App Link" data-hi="अर्ली एक्सेस और ऐप लिंक प्राप्त करें">
+        Get Early Access & App Link
+      </h2>
+      <p style="color: var(--text-muted); font-size: 14px;" data-en="Enter your email or WhatsApp number to receive the official VYBORA Android release link and 50 Free VIP Coins."
+         data-hi="आधिकारिक VYBORA Android ऐप लिंक और 50 फ्री VIP कॉइन्स पाने के लिए अपना ईमेल या व्हाट्सएप नंबर दर्ज करें।">
+        Enter your email or WhatsApp number to receive the official VYBORA Android release link and 50 Free VIP Coins.
+      </p>
+      <form class="signup-form" onsubmit="handleSignup(event)">
+        <input type="text" id="contactInput" required placeholder="Email or WhatsApp Number..." />
+        <button type="submit" class="btn-gold" data-en="Request Access" data-hi="एक्सेस मांगें">Request Access</button>
+      </form>
+      <p id="signupStatus" style="margin-top: 12px; font-size: 13px; color: #4ade80;"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <button onclick="openPrivacyModal()" data-en="Privacy Policy" data-hi="प्राइवेसी पॉलिसी">Privacy Policy</button>
+      <button onclick="openPrivacyModal()" data-en="Terms of Service (18+)" data-hi="सेवा की शर्तें (18+)">Terms of Service (18+)</button>
+      <a href="mailto:Support.Vybora@gmail.com">Support.Vybora@gmail.com</a>
+    </div>
+    <p>© 2026 VYBORA Social & Dating. Strictly 18+ Only. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Privacy Policy Modal (Play Store & Meta Ads Ready) -->
+  <div class="modal-overlay" id="privacyModal" onclick="closePrivacyModal(event)">
+    <div class="modal-card">
+      <h3>VYBORA Privacy Policy & 18+ Safety Guidelines</h3>
+      <p><strong>1. Age Restriction (18+ Only):</strong> VYBORA is strictly intended for adults aged 18 years and older. Underage accounts are permanently banned immediately upon detection.</p>
+      <p><strong>2. Data & Encryption:</strong> Private messages and voice/video signaling are protected with industry-standard encryption. Location data is used solely with user consent to display approximate distance for Near Friends.</p>
+      <p><strong>3. Payments & Refunds:</strong> VIP subscriptions can be activated via Google Play Billing or verified UPI (girdharisharma185@ybl). For billing queries, contact Support.Vybora@gmail.com.</p>
+      <p><strong>4. Account Deletion:</strong> Users can request complete deletion of their profile, chat history, and personal data anytime by emailing Support.Vybora@gmail.com.</p>
+      <button class="btn-primary" style="margin-top: 12px;" onclick="document.getElementById('privacyModal').style.display='none'">Close</button>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = 'en';
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      document.getElementById('langBtn').innerText = currentLang === 'en' ? 'हिंदी' : 'English';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerText = el.getAttribute(`data-${currentLang}`);
+      });
+    }
+
+    function copyUpi() {
+      navigator.clipboard.writeText('girdharisharma185@ybl');
+      alert(currentLang === 'en'
+        ? 'UPI ID copied: girdharisharma185@ybl'
+        : 'UPI ID कॉपी हो गई: girdharisharma185@ybl');
+    }
+
+    function payUpi(plan, amount) {
+      const upiLink = `upi://pay?pa=girdharisharma185@ybl&pn=VYBORA%20VIP&am=${amount}&cu=INR&tn=${encodeURIComponent(plan)}`;
+      window.location.href = upiLink;
+      setTimeout(() => {
+        copyUpi();
+      }, 800);
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const val = document.getElementById('contactInput').value.trim();
+      if (!val) return;
+      const subject = encodeURIComponent('VYBORA Early Access Request');
+      const body = encodeURIComponent(`New VYBORA Early Access User:\nContact: ${val}\nReferral Bonus: 50 VIP Coins`);
+      document.getElementById('signupStatus').innerText = currentLang === 'en'
+        ? '✅ Request registered! Opening email confirmation to Support.Vybora@gmail.com...'
+        : '✅ आपका अनुरोध दर्ज हो गया है! Support.Vybora@gmail.com पर ईमेल खुल रहा है...';
+      window.location.href = `mailto:Support.Vybora@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function openPrivacyModal() {
+      document.getElementById('privacyModal').style.display = 'flex';
+    }
+
+    function closePrivacyModal(e) {
+      if (e.target.id === 'privacyModal') {
+        document.getElementById('privacyModal').style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
